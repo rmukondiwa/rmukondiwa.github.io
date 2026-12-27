@@ -6,117 +6,192 @@
   <title>raphael mukondiwa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=26">
+  <script>
+    (function() {
+      var saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+    })();
+  </script>
 </head>
-<body>
-  <a href="/" class="logo">rtm.</a>
-  <a href="labeled/index.html" class="play-link">play labeled!</a>
-  <div class="container">
+<body class="home page-home">
 
-    <header class="header">
-      <img src="headshot.jpg" alt="Raphael Mukondiwa" onerror="this.style.display='none'">
-      <div class="header-text">
-        <a href="/" class="name">raphael mukondiwa</a>
-        <div class="bio">cs + econ @ duke &middot; prev @ microsoft, icapital, foghnan trading</div>
-        <div class="links">
-          <a href="https://github.com/rmukondiwa" target="_blank" rel="noopener">github</a>
-          <a href="https://twitter.com/raphmukondiwa" target="_blank" rel="noopener">twitter</a>
-          <a href="https://www.linkedin.com/in/raphmuk/" target="_blank" rel="noopener">linkedin</a>
-          <span>raphael[dot]mukondiwa[at]duke[dot]edu</span>
-        </div>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="logo">rtm.</a>
+      <div class="topbar-links">
+        <a href="/#experience">work</a>
+        <a href="writing.html">writing</a>
+        <a href="me.html">me</a>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="toggle theme">theme</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <header class="intro">
+      <h1 class="name">raphael mukondiwa</h1>
+      <div class="bio">software engineer &middot; cs + econ @ duke, class of 2027 &middot; prev @ microsoft (2x), icapital</div>
+      <div class="links">
+        <a href="https://github.com/rmukondiwa" target="_blank" rel="noopener">github</a>
+        <a href="https://twitter.com/raphmukondiwa" target="_blank" rel="noopener">twitter</a>
+        <a href="https://www.linkedin.com/in/raphmuk/" target="_blank" rel="noopener">linkedin</a>
+        <span>raphael[dot]mukondiwa[at]duke[dot]edu</span>
       </div>
     </header>
 
-    <p class="tagline">class of 2027 · interested in distributed systems, market microstructure, and low-latency engineering · building in c++, python, c#, scala, and java.</p>
+    <p class="about">i like distributed systems, low-latency engineering, infra, and optimization problems. building in java, python, c++, typescript, and c#.</p>
 
-    <div class="content-grid">
+    <section class="section" id="experience">
+      <h2 class="section-header">work experiences</h2>
 
-      <section class="section">
-        <div class="section-header">writing</div>
-
-        <div class="row">
-          <div class="label">2026-06-25</div>
-          <div class="content">
-            <a href="posts/2026-06-25-candy-jar.html" class="title">pricing the luck out of a candy jar</a>
-            <div class="desc">a guess-the-candies contest as a bayesian update; the crowd, a signal from someone who knew, and why i mistook precision for accuracy</div>
+      <div class="job">
+        <img class="mark" src="assets/logos/icapital.png" alt="icapital">
+        <div class="job-body">
+          <div class="item-head">
+            <span class="item-name">icapital</span>
+            <span class="item-sub">software engineer intern</span>
+            <span class="item-date">summer 2026</span>
+          </div>
+          <div class="item-team">Post-Trade Investments Technology - Claude for Financial Services (Anthropic)</div>
+          <div class="job-text">
+            <p>built the python mcp server powering icapital's claude connector from repo creation to launch, cutting position lookup latency by >60% with purpose-built tools and shipping 72 unit tests. eliminated full-collection scans in a high-traffic scala service by deploying a targeted mongodb index.</p>
+            <p>read more about the launched product <a href="https://icapital.com/newsroom/announcements/icapital-brings-alternative-investment-data-into-claude-for-financial-advisors/" target="_blank" rel="noopener">here</a>!</p>
           </div>
         </div>
+      </div>
 
-        <div class="row">
-          <div class="label">2026-04-28</div>
-          <div class="content">
-            <a href="posts/2026-04-retail-attention.html" class="title">retail attention as a volatility predictor and momentum amplifier</a>
-            <div class="desc">wikipedia pageviews + wallstreetbets volume as a garch-beating vol signal; attention×trend interaction drives the strategy</div>
+      <div class="job">
+        <img class="mark" src="assets/logos/foghnan.png" alt="foghnan trading">
+        <div class="job-body">
+          <div class="item-head">
+            <span class="item-name">foghnan trading</span>
+            <span class="item-sub">quantitative developer intern</span>
+            <span class="item-date">spring 2026</span>
+          </div>
+          <div class="item-team">Data Infrastructure - Prediction Markets</div>
+          <div class="job-text">
+            <p>built an async python system on aws ec2 that streams market data into redis and scans 318 live markets over websocket every 100ms, and engineered a retrieval pipeline with openai embeddings, faiss, and llm reranking that cuts 22,762 markets to 30 candidates, shrinking the llm's search space by 99%.</p>
           </div>
         </div>
+      </div>
 
-        <div class="row">
-          <div class="label">2026-04-15</div>
-          <div class="content">
-            <a href="posts/2026-04-iron-butterfly.html" class="title">our thesis was perfect. then iran got bombed.</a>
-            <div class="desc">trading an iron butterfly on s&amp;p 500 futures through a war; peak +$61k, final −$31k, and six rules i'd write before the next trade</div>
+      <div class="job">
+        <img class="mark" src="assets/logos/microsoft.png" alt="microsoft">
+        <div class="job-body">
+          <div class="item-head">
+            <span class="item-name">microsoft</span>
+            <span class="item-sub">software engineer intern</span>
+            <span class="item-date">summer 2025</span>
+          </div>
+          <div class="item-team">M365 Core - Enterprise and Cloud</div>
+          <div class="job-text">
+            <p>designed and built an event-driven C# system on azure functions that cut review time for 10,000+ line deployment pipelines by 90%, using azure queue storage, context-sized chunking, and parallel llm agent calls reassembled in order through a concurrentdictionary, so engineers could understand a deployment without reading every line of yaml.</p>
           </div>
         </div>
+      </div>
 
-      </section>
-
-      <section class="section">
-        <div class="section-header">projects</div>
-
-        <div class="row">
-          <div class="label">systems</div>
-          <div class="content">
-            <a href="posts/2026-09-blazingmq.html" class="title">contributing to blazingmq — bloomberg's distributed message queue</a>
-            <div class="desc">refactoring the storage engine's 325-line rollover function; picking a target the tests could check mattered more than the change</div>
+      <div class="job">
+        <img class="mark" src="assets/logos/microsoft.png" alt="microsoft">
+        <div class="job-body">
+          <div class="item-head">
+            <span class="item-name">microsoft</span>
+            <span class="item-sub">software engineer intern</span>
+            <span class="item-date">summer 2024</span>
+          </div>
+          <div class="item-team">M365 Core - Observability and Intelligent CloudOps</div>
+          <div class="job-text">
+            <p>designed and shipped a full-stack incident-monitoring platform in c#, .net, and sql on azure that cut paging alert volume by 50% and mean time to mitigate by 10%, reducing on-call toil for engineers across the company and earning a 4.5/5 satisfaction score.</p>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="row">
-          <div class="label">systems</div>
-          <div class="content">
-            <a href="posts/2026-05-pjrmi.html" class="title">contributing to pjrmi — d. e. shaw's python-java rpc bridge</a>
-            <div class="desc">slice indexing was crashing the jvm connection; tracing the call stack first made the fix obvious</div>
+    <section class="section" id="open-source">
+      <h2 class="section-header">open source</h2>
+
+      <div class="job">
+        <img class="mark" src="assets/logos/blazingmq.png" alt="bloomberg">
+        <div class="job-body">
+          <div class="item-head">
+            <span class="item-name">blazingmq</span>
+            <span class="item-sub">bloomberg's low-latency distributed message queue</span>
+            <span class="item-date">2026</span>
           </div>
+          <div class="item-team">C++23 &middot; <a href="https://github.com/bloomberg/blazingmq/pull/1759" target="_blank" rel="noopener">github.com/bloomberg/blazingmq/pull/1759</a></div>
+          <a href="posts/2026-09-blazingmq.html" class="arrow-link">contributing to blazingmq: bloomberg's distributed message queue</a>
         </div>
+      </div>
 
-        <div class="row">
-          <div class="label">systems</div>
-          <div class="content">
-            <a href="posts/2026-04-allocator-lab.html" class="title">allocator lab</a>
-            <div class="desc">custom memory allocator implementations benchmarked against malloc</div>
+      <div class="job">
+        <img class="mark" src="assets/logos/deshaw.png" alt="d. e. shaw">
+        <div class="job-body">
+          <div class="item-head">
+            <span class="item-name">pjrmi</span>
+            <span class="item-sub">d. e. shaw's python-java bridge</span>
+            <span class="item-date">2026</span>
           </div>
+          <div class="item-team">Java &middot; <a href="https://github.com/deshaw/pjrmi/pull/14" target="_blank" rel="noopener">github.com/deshaw/pjrmi/pull/14</a></div>
+          <a href="posts/2026-05-pjrmi.html" class="arrow-link">contributing to pjrmi: d. e. shaw's python-java rpc bridge</a>
         </div>
+      </div>
+    </section>
+    <section class="section" id="projects">
+      <h2 class="section-header">featured projects</h2>
 
-        <div class="row">
-          <div class="label">markets</div>
-          <div class="content">
-            <a href="posts/2025-04-markov-btc.html" class="title">bitcoin sentiment markov chain</a>
-            <div class="desc">5-state markov chain over btc sentiment to model 25+ state transition strategies</div>
+      <div class="item feature">
+        <a href="https://outoftunetogether.com" target="_blank" rel="noopener" class="preview">
+          <img src="assets/out-of-tune-preview.jpg" width="1040" height="546" loading="lazy"
+               alt="Out of Tune, Together: a snowy Earth at night with little carol singers standing on it">
+        </a>
+        <div class="feature-body">
+          <div class="item-head">
+            <span class="item-name">Crowdsourced Song Platform</span>
+            <span class="item-date">2026</span>
           </div>
+          <div class="item-team">TypeScript &middot; Python &middot; PostgreSQL</div>
+          <div class="job-text">
+            <p>Try it: record a vocal in your browser, get a pitch score, and hear how visitors' clips become a finished song.</p>
+          </div>
+          <a href="https://outoftunetogether.com" target="_blank" rel="noopener" class="arrow-link">outoftunetogether.com</a>
         </div>
-      </section>
+      </div>
 
-    </div>
+      <div class="item feature">
+        <a href="https://github.com/rmukondiwa/ImageSegmentation" target="_blank" rel="noopener" class="preview">
+          <img src="assets/image-segmentation-preview.jpg" width="1040" height="546" loading="lazy"
+               alt="Image segmentation result: an orange circle on a gradient background, and the same circle cut out onto a transparent background">
+        </a>
+        <div class="feature-body">
+          <div class="item-head">
+            <span class="item-name">Image Segmentation</span>
+            <span class="item-date">2026</span>
+          </div>
+          <div class="item-team">C++ &middot; CMake</div>
+          <div class="job-text">
+            <p>Background removal with graph cuts: a from-scratch C++ max-flow/min-cut segmenter.</p>
+          </div>
+          <a href="https://github.com/rmukondiwa/ImageSegmentation" target="_blank" rel="noopener" class="arrow-link">github.com/rmukondiwa/ImageSegmentation</a>
+          <div class="coming-soon-note">YouTube video coming soon...</div>
+        </div>
+      </div>
+    </section>
+
 
     <footer>
-      <span>last updated 2026-09-30 · <span class="goatcounter-count" data-path="TOTAL"></span> total views</span>
-      <button class="theme-toggle" onclick="toggleTheme()" aria-label="toggle theme">theme</button>
+      <span>last updated 2027 &middot; <span class="goatcounter-count" data-path="TOTAL"></span> total views</span>
     </footer>
 
-  </div>
+  </main>
 
   <script data-goatcounter="https://rmukondiwa.goatcounter.com/count"
           async src="//gc.zgo.at/count.v5.js"
           crossorigin="anonymous"
           integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
   <script>
-    (function() {
-      var saved = localStorage.getItem('theme');
-      if (saved) document.documentElement.setAttribute('data-theme', saved);
-    })();
-
     function toggleTheme() {
       var current = document.documentElement.getAttribute('data-theme');
       var isDark = current === 'dark' ||
@@ -125,8 +200,7 @@
       document.documentElement.setAttribute('data-theme', next);
       localStorage.setItem('theme', next);
     }
-  </script>
-  <script>
+
     document.querySelectorAll('.goatcounter-count').forEach(function (el) {
       fetch('https://rmukondiwa.goatcounter.com/counter/' + el.dataset.path + '.json?start=2020-01-01')
         .then(function (r) { return r.json(); })

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>me · raphael mukondiwa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css?v=26">
+  <script>
+    (function() {
+      var saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+    })();
+  </script>
+</head>
+<body class="home">
+
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="logo">rtm.</a>
+      <div class="topbar-links">
+        <a href="/#experience">work</a>
+        <a href="writing.html">writing</a>
+        <a href="me.html" class="active" aria-current="page">me</a>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="toggle theme">theme</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <header class="me-header">
+      <img src="headshot.jpg" width="440" height="550" alt="Raphael Mukondiwa">
+      <div class="me-text">
+        <h1 class="me-title typed"><span>more about me!</span></h1>
+        <p class="me-blurb">I'm a Computer Science major at Duke University, graduating in 2027. Alongside my CS coursework, I've been pursuing my love for the humanities and social sciences, taking courses in Sociology, Economics, and Political Science.</p>
+      </div>
+    </header>
+
+    <section class="section" id="self-study">
+      <h2 class="section-header">self study</h2>
+
+      <div class="job">
+        <img class="mark" src="assets/logos/automata.svg" alt="animated state machine">
+        <div class="job-body">
+          <div class="item-head">
+            <span class="item-name">automata theory</span>
+          </div>
+
+          <div class="job sub-job">
+            <img class="mark" src="assets/logos/duke.png" alt="duke">
+            <div class="job-body">
+              <div class="item-head">
+                <span class="item-name">Research Study - Thesis</span>
+                <span class="item-date">spring 2027</span>
+              </div>
+              <div class="item-team">advisor: susan rodger (duke)</div>
+              <div class="job-text">
+                <p>building lr parsing algorithms and visualization tools in opendsa, and surveying parser visualization tools across education and industry.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="job sub-job">
+            <div class="mark-spacer"></div>
+            <div class="job-body">
+              <div class="item-head">
+                <span class="item-name">Independent Study - Open-Source Software Engineering</span>
+                <span class="item-date">fall 2026</span>
+              </div>
+              <div class="item-team">advisors: susan rodger (duke), cliff shaffer (virginia tech)</div>
+              <div class="item-team"><a href="https://opendsa-server.cs.vt.edu" target="_blank" rel="noopener">opendsa-server.cs.vt.edu</a></div>
+              <div class="job-text">
+                <p>self-studied automata theory and applied it to opendsa, an open-source javascript etextbook, shipping 7 reviewed pull requests that debugged and extended its state machine editor and converters. engineered an autograder that replaced sample-based tests with exact equivalence checking, catching wrong answers the old tests missed and returning the shortest failing input as feedback.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="job">
+        <img class="mark" src="assets/logos/rubiks.gif" alt="rubik's cube solving itself">
+        <div class="job-body">
+          <div class="item-head">
+            <span class="item-name">rubik's cube</span>
+            <span class="item-sub">Cuber</span>
+            <span class="item-date"></span>
+          </div>
+          <div class="job-text">
+            <p>Taught myself the algorithms to solve the Rubik's cube over a school break in 7th grade. Currently learning CFOP to get faster.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="activities">
+      <h2 class="section-header">activities</h2>
+
+      <div class="job">
+        <div class="marks">
+          <img class="mark" src="assets/logos/wkf.png" alt="world karate federation">
+          <img class="mark" src="assets/logos/aau.png" alt="aau">
+        </div>
+        <div class="job-body">
+          <div class="item-head">
+            <span class="item-name">world karate federation</span>
+            <span class="item-sub">Karateka and Athlete</span>
+            <span class="item-date">2011-present</span>
+          </div>
+          <div class="job-text">
+            <p>Won numerous medals at provincial and national level in Zimbabwe. Represented the Zimbabwe National Karate Team in kata and kumite, medaling at WKF regional tournaments in South Africa, Zambia, Botswana and Namibia. Qualified for the 7th WKF Youth Cup in Umag, Croatia. Placed third in the 2013 Zimbabwe Youth Sportsperson Award. After moving to the US, won state championships in AAU karate.</p>
+            <p>Began training in Shito-Ryu at age 5; now hold Shodan in Goju-Ryu and Shotokan, and 1st kyu in Shito-Ryu.</p>
+          </div>
+          <div class="featured-in">
+            <div class="featured-label">featured in:</div>
+            <ul>
+              <li><a href="https://www.heraldonline.co.zw/zim-karate-boys-shines-in-bots/" target="_blank" rel="noopener" class="arrow-link">zim karate boys shine in bots</a> <span class="source">the herald</span></li>
+              <li><a href="https://www.facebook.com/jindokaigojuryuzimbabawe/posts/congrats-to-raphael-mukondiwa-silver-medal-boys-kumite-and-tanatswa-randibronze/264697153882427/" target="_blank" rel="noopener" class="arrow-link">congrats to raphael mukondiwa: silver medal, boys kumite</a> <span class="source">jindokai goju-ryu zimbabwe</span></li>
+              <li><a href="https://allafrica.com/stories/201407030597.html" target="_blank" rel="noopener" class="arrow-link">zimbabwe karate coverage</a> <span class="source">allafrica &middot; 2014-07-03</span></li>
+              <li><a href="https://www.heraldonline.co.zw/zku-satisfied-with-preps/" target="_blank" rel="noopener" class="arrow-link">zku satisfied with preps</a> <span class="source">the herald</span></li>
+              <li><a href="https://newsday.co.zw/article/full-list-annual-national-sports-awards-winners" target="_blank" rel="noopener" class="arrow-link">full list: annual national sports awards winners</a> <span class="source">newsday &middot; 2014-12-18</span></li>
+              <li><a href="https://allafrica.com/stories/201308190943.html" target="_blank" rel="noopener" class="arrow-link">zimbabwe karate coverage</a> <span class="source">allafrica &middot; 2013-08-19</span></li>
+              <li><a href="https://allafrica.com/stories/201307210323.html" target="_blank" rel="noopener" class="arrow-link">zimbabwe karate coverage</a> <span class="source">allafrica &middot; 2013-07-21</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="job">
+        <img class="mark" src="assets/logos/golf.png" alt="golf">
+        <div class="job-body">
+          <div class="item-head">
+            <span class="item-name">golf</span>
+            <span class="item-sub">Recreational Player</span>
+            <span class="item-date">2022-present</span>
+          </div>
+          <div class="job-text">
+            <p>Began playing in high school and competed in tournaments. Have grown to love the sport since, and play whenever I get the chance.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="job">
+        <img class="mark" src="assets/logos/swimming.svg" alt="swimming">
+        <div class="job-body">
+          <div class="item-head">
+            <span class="item-name">swimming</span>
+            <span class="item-sub">Recreational Swimmer</span>
+            <span class="item-date">2012-2016, 2022-present</span>
+          </div>
+          <div class="job-text">
+            <p>Began swimming in second grade and swam on and off, last competing in high school. My favorite strokes are front crawl and butterfly. These days I mostly swim for exercise when I get bored of other forms of cardio.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <footer>
+      <span>last updated 2026-12-26 &middot; <span class="goatcounter-count" data-path="TOTAL"></span> total views</span>
+    </footer>
+
+  </main>
+
+  <script data-goatcounter="https://rmukondiwa.goatcounter.com/count"
+          async src="//gc.zgo.at/count.v5.js"
+          crossorigin="anonymous"
+          integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+  <script>
+    function toggleTheme() {
+      var current = document.documentElement.getAttribute('data-theme');
+      var isDark = current === 'dark' ||
+        (!current && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var next = isDark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+
+    document.querySelectorAll('.goatcounter-count').forEach(function (el) {
+      fetch('https://rmukondiwa.goatcounter.com/counter/' + el.dataset.path + '.json?start=2020-01-01')
+        .then(function (r) { return r.json(); })
+        .then(function (d) { el.textContent = d.count; })
+        .catch(function () {});
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 92 92" width="64" height="64">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse"
+            markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#333"/>
+    </marker>
+    <!-- token route: s1 -> s2 along the bottom arc, through s2, back along the top arc, through s1 -->
+    <path id="route" d="M35 67 Q50 88 65 67 L65 49 Q50 28 35 49 Z"/>
+  </defs>
+
+  <rect y="13" width="92" height="92" fill="#fff"/>
+
+  <!-- start arrow -->
+  <path d="M2 58 L12 58" stroke="#333" stroke-width="3" marker-end="url(#a)"/>
+
+  <!-- self loops -->
+  <path d="M21 48 C13 26 37 26 29 47" fill="none" stroke="#078a14" stroke-width="3.5" marker-end="url(#a)"/>
+  <path d="M71 48 C63 26 87 26 79 47" fill="none" stroke="#ff7b00" stroke-width="3.5" marker-end="url(#a)"/>
+
+  <!-- transitions -->
+  <path d="M35 67 Q50 88 64 68" fill="none" stroke="#333" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M65 49 Q50 28 36 48" fill="none" stroke="#333" stroke-width="3" marker-end="url(#a)"/>
+
+  <!-- token (drawn under the states, so it disappears while "inside" one) -->
+  <circle r="4.5" fill="#f9dd00" stroke="#333" stroke-width="1.5">
+    <animateMotion dur="3s" repeatCount="indefinite"><mpath href="#route"/></animateMotion>
+  </circle>
+
+  <!-- s1: accepting (double ring), red; pulses while the token is inside -->
+  <circle cx="25" cy="58" r="11" fill="#e6000a" stroke="#333" stroke-width="2.5">
+    <animate attributeName="r" dur="3s" repeatCount="indefinite"
+             values="12.5;11;11;12.5;12.5" keyTimes="0;0.1;0.8;0.9;1"/>
+  </circle>
+  <circle cx="25" cy="58" r="7" fill="none" stroke="#fff" stroke-width="2"/>
+
+  <!-- s2: blue -->
+  <circle cx="75" cy="58" r="11" fill="#0a4fd6" stroke="#333" stroke-width="2.5">
+    <animate attributeName="r" dur="3s" repeatCount="indefinite"
+             values="11;11;12.5;12.5;11;11" keyTimes="0;0.3;0.38;0.5;0.6;1"/>
+  </circle>
+</svg>

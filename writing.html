@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>writing · raphael mukondiwa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css?v=26">
+  <script>
+    (function() {
+      var saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+    })();
+  </script>
+</head>
+<body class="home">
+
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="logo">rtm.</a>
+      <div class="topbar-links">
+        <a href="/#experience">work</a>
+        <a href="writing.html" class="active" aria-current="page">writing</a>
+        <a href="me.html">me</a>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="toggle theme">theme</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <section class="section" id="project-writeups">
+      <h2 class="section-header">project writeups</h2>
+
+      <article class="post-row">
+        <time datetime="2026-09-30">2026-09-30</time>
+        <div>
+          <a href="posts/2026-09-blazingmq.html" class="post-row-title">contributing to blazingmq: bloomberg's distributed message queue</a>
+          <p class="post-row-desc">refactoring the storage engine's 325-line rollover function; picking a target the tests could check mattered more than the change</p>
+          <div class="post-row-tags">c++ &middot; open source &middot; systems</div>
+        </div>
+      </article>
+
+      <article class="post-row">
+        <time datetime="2026-05-26">2026-05-26</time>
+        <div>
+          <a href="posts/2026-05-pjrmi.html" class="post-row-title">contributing to pjrmi: d. e. shaw's python-java rpc bridge</a>
+          <p class="post-row-desc">slice indexing was crashing the jvm connection; tracing the call stack first made the fix obvious</p>
+          <div class="post-row-tags">java &middot; python &middot; open source</div>
+        </div>
+      </article>
+
+      <article class="post-row">
+        <time datetime="2025-04">2025-04</time>
+        <div>
+          <a href="posts/2025-04-markov-btc.html" class="post-row-title">modeling bitcoin sentiment as a markov chain</a>
+          <p class="post-row-desc">5-state markov chain over btc sentiment to model 25+ state transition strategies</p>
+          <div class="post-row-tags">python &middot; numpy &middot; pandas &middot; data engineering</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="personal-experiences">
+      <h2 class="section-header">personal experiences</h2>
+
+      <article class="post-row">
+        <time datetime="2026-06-25">2026-06-25</time>
+        <div>
+          <a href="posts/2026-06-25-candy-jar.html" class="post-row-title">pricing the luck out of a candy jar</a>
+          <p class="post-row-desc">a guess-the-candies contest as a bayesian update; the crowd, a signal from someone who knew, and why i mistook precision for accuracy</p>
+          <div class="post-row-tags">markets &middot; statistics &middot; bayesian</div>
+        </div>
+      </article>
+
+      <article class="post-row">
+        <time datetime="2026-04-15">2026-04-15</time>
+        <div>
+          <a href="posts/2026-04-iron-butterfly.html" class="post-row-title">our thesis was perfect. then iran got bombed.</a>
+          <p class="post-row-desc">trading an iron butterfly on s&amp;p 500 futures through a war; peak +$61k, final −$31k, and six rules i'd write before the next trade</p>
+          <div class="post-row-tags">options &middot; futures &middot; s&amp;p 500</div>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <span>last updated 2026-12-26 &middot; <span class="goatcounter-count" data-path="TOTAL"></span> total views</span>
+    </footer>
+
+  </main>
+
+  <script data-goatcounter="https://rmukondiwa.goatcounter.com/count"
+          async src="//gc.zgo.at/count.v5.js"
+          crossorigin="anonymous"
+          integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+  <script>
+    function toggleTheme() {
+      var current = document.documentElement.getAttribute('data-theme');
+      var isDark = current === 'dark' ||
+        (!current && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var next = isDark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+
+    document.querySelectorAll('.goatcounter-count').forEach(function (el) {
+      fetch('https://rmukondiwa.goatcounter.com/counter/' + el.dataset.path + '.json?start=2020-01-01')
+        .then(function (r) { return r.json(); })
+        .then(function (d) { el.textContent = d.count; })
+        .catch(function () {});
+    });
+  </script>
+</body>
+</html>
