@@ -515,23 +515,23 @@ footer a:hover { color: var(--link); }
 .sub-job .item-name { font-size: 15px; }
 .mark-spacer { width: 28px; }
 
-/* homepage: everything 2px smaller (top bar left alone so tabs match across pages) */
-.page-home .intro .name { font-size: 28px; }
+/* homepage: everything 1px smaller (top bar left alone so tabs match across pages) */
+.page-home .intro .name { font-size: 29px; }
 .page-home .intro .bio,
 .page-home .about,
 .page-home .section-header,
 .page-home .job-text p,
 .page-home .bullets li,
-.page-home .arrow-link { font-size: 13px; }
-.page-home .intro .links { font-size: 11px; }
-.page-home .item-name { font-size: 14px; }
-.page-home .item-sub { font-size: 12px; }
+.page-home .arrow-link { font-size: 14px; }
+.page-home .intro .links { font-size: 12px; }
+.page-home .item-name { font-size: 15px; }
+.page-home .item-sub { font-size: 13px; }
 .page-home .item-sub.mono,
-.page-home .mark { font-size: 11px; }
+.page-home .mark { font-size: 12px; }
 .page-home .item-date,
 .page-home .item-team,
-.page-home .coming-soon-note { font-size: 10px; }
-.page-home footer { font-size: 9px; }
+.page-home .coming-soon-note { font-size: 11px; }
+.page-home footer { font-size: 10px; }
 @media (max-width: 480px) {
-  .page-home .intro .name { font-size: 22px; }
+  .page-home .intro .name { font-size: 23px; }
 }
