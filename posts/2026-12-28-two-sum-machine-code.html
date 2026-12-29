@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>solving two sum in raw machine code · raphael mukondiwa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .post-container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: clamp(32px, 5vh, 64px) var(--gutter) clamp(48px, 8vh, 96px);
+    }
+    .back {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-tertiary);
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 32px;
+    }
+    .back:hover { color: var(--link); }
+    .post-title {
+      font-family: var(--mono);
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+    .post-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-tertiary);
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .post-meta .label {
+      color: var(--text-tertiary);
+    }
+    .post-tags {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-tertiary);
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .post-tags .tag {
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 32px 0;
+    }
+    .post-body {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text-primary);
+    }
+    .post-body p { margin-bottom: 1.2em; }
+    .post-body a { color: var(--link); }
+    .post-body h2 {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-tertiary);
+      margin: 2em 0 0.8em;
+    }
+    .post-body pre {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1rem;
+      overflow-x: auto;
+      margin: 1.2em 0;
+      position: relative;
+    }
+    .post-body pre .lang-label {
+      position: absolute;
+      top: 6px;
+      right: 10px;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-tertiary);
+      opacity: 0.7;
+    }
+    .post-body code {
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+    .post-body p code, .post-body li code {
+      background: var(--bg-secondary);
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 13px;
+    }
+    figure {
+      margin: 1.8em 0;
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    figcaption {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-tertiary);
+      margin-top: 8px;
+      text-align: center;
+    }
+    .callout {
+      border-left: 2px solid var(--border);
+      padding: 0.6em 1em;
+      margin: 1.4em 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-style: italic;
+    }
+      .file-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-tertiary);
+      margin: 1.2em 0 -0.6em;
+    }
+    .shot-placeholder {
+      background: var(--bg-secondary);
+      border-radius: 4px;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+    .post-nav {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    .post-nav a { color: var(--link); text-decoration: none; font-weight: 600; }
+    .post-body figcaption { text-align: left; }
+  </style>
+</head>
+<body>
+  <div class="post-container">
+
+    <a href="/writing.html" class="back">← writing</a>
+
+    <div class="post-title">solving two sum in raw machine code</div>
+
+    <div class="post-meta">
+      <span class="label">written</span>
+      <time datetime="2026-12-28">2026-12-28</time>
+    </div>
+    <div class="post-meta">
+      <span class="label">path</span>
+      <span>c++ → assembly → machine code</span>
+    </div>
+
+    <div class="post-tags">
+      <span class="tag">c++</span>
+      <span class="tag">assembly</span>
+      <span class="tag">x86-64</span>
+      <a href="https://godbolt.org/" target="_blank" rel="noopener" class="tag" style="text-decoration:none;color:var(--link);">run it ↗</a>
+    </div>
+
+    <hr class="divider">
+
+    <div class="post-body">
+
+      <p>
+        I was browsing the internet when I stumbled upon a Twitter post by
+        <a href="https://x.com/joeksluis/status/2104435320200868120?wN=uETivFks3HH4wXsXkl0&amp;s=20" target="_blank" rel="noopener">Joe Sluis</a>, who solved a LeetCode problem
+        in assembly. Naturally, I wondered if I could stoop even lower and solve the most popular
+        interview problem, Two Sum, in machine code.
+      </p>
+
+      <p>
+        A more honest title would really be &ldquo;Overcomplicating the Most Popular LeetCode
+        Problem,&rdquo; but here we are.
+      </p>
+
+      <p>
+        If you haven't seen Two Sum, I recommend skimming the problem
+        <a href="https://leetcode.com/problems/two-sum/" target="_blank" rel="noopener">here</a>.
+        Basically, you get a list of integers [x<sub>1</sub>, x<sub>2</sub>, …, x<sub>n</sub>]
+        and an integer <em>target</em>, and the goal is to return the indexes of two different
+        elements that add up to it.
+      </p>
+
+      <pre><code>x + y = target</code></pre>
+
+      <p>
+        The usual solution walks left to right, storing each number and its index in a hashmap.
+        If the current number's complement (<code>target - x</code>) is already there, we're done.
+        That's O(n) time and O(n) space:
+      </p>
+
+      <div class="file-label">two_sum.cpp</div>
+      <pre><code>vector&lt;int&gt; twoSum(vector&lt;int&gt;&amp; nums, int target) {
+    unordered_map&lt;int, int&gt; numMap;
+    for (int i = 0; i &lt; nums.size(); i++) {
+        int complement = target - nums[i];
+        if (numMap.count(complement))
+            return {numMap[complement], i};
+        numMap[nums[i]] = i;
+    }
+    return {};
+}</code></pre>
+
+      <h2>// why the hashmap has to go</h2>
+
+      <p>
+        To accomplish our task of breaking our code down to raw machine code, we need to remove as
+        many standard library dependencies as possible. <code>std::unordered_map</code> allocates
+        memory, so when compiled, our function calls code that is stored elsewhere, like
+        <code>operator new</code>. If we only copy our function's bytes, those calls lead nowhere.
+      </p>
+
+      <p>So we make our own hashmap!</p>
+
+      <p>
+        A hashmap is usually built on a hash table, which can be imagined as an array of buckets.
+        Traditionally, each bucket would hold a linked list to deal with collisions, but in our
+        case, we can just walk forward until we find an empty bucket. This is called linear
+        probing. Two Sum gives us at most 10,000 numbers, so with 32,768 buckets, we never run out
+        of space.
+      </p>
+
+      <p>So we can rewrite the code like so:</p>
+
+      <div class="file-label">two_sum.cpp</div>
+      <pre><code>struct Entry {
+    int key;
+    int index;
+    int used;
+};
+
+extern "C" int twoSumRaw(const int* nums, int n, int target,
+                          Entry* numMap, int* result) {
+    for (int i = 0; i &lt; n; i++) {
+        int complement = target - nums[i];
+
+        // numMap.count(complement)
+        unsigned slot = complement &amp; 32767;
+        while (numMap[slot].used &amp;&amp; numMap[slot].key != complement)
+            slot = (slot + 1) &amp; 32767;
+
+        if (numMap[slot].used) {
+            result[0] = numMap[slot].index;
+            result[1] = i;
+            return 2;
+        }
+
+        // numMap[nums[i]] = i
+        slot = nums[i] &amp; 32767;
+        while (numMap[slot].used &amp;&amp; numMap[slot].key != nums[i])
+            slot = (slot + 1) &amp; 32767;
+        numMap[slot].key = nums[i];
+        numMap[slot].index = i;
+        numMap[slot].used = 1;
+    }
+    return 0;
+}
+
+class Solution {
+    Entry table[32768];
+public:
+    vector&lt;int&gt; twoSum(vector&lt;int&gt;&amp; nums, int target) {
+        memset(table, 0, sizeof(table));
+        int result[2];
+        twoSumRaw(nums.data(), nums.size(), target, table, result);
+        return {result[0], result[1]};
+    }
+};</code></pre>
+
+      <p>
+        Rather than going into deep detail about what each line is doing, we are really just
+        implementing the parts of <code>std::unordered_map</code> we need ourselves. The important
+        part is that <code>twoSumRaw</code> never allocates memory or calls another function. The
+        class creates the table and hands it over. The <code>extern "C"</code> just stops C++ from
+        mangling the function's name, since we'll need it later.
+      </p>
+
+      <p>To be honest, at this point, we are basically writing C.</p>
+
+      <h2>// turning it into assembly</h2>
+
+      <p>
+        Now you can paste the <code>Entry</code> struct and <code>twoSumRaw</code> into your
+        personal editor and compile them into assembly. I use g++, but you can use the appropriate
+        command for your compiler.
+      </p>
+
+      <pre><code>g++ --target=x86_64-linux-gnu -Os -mno-sse \
+    -fno-asynchronous-unwind-tables \
+    -S -masm=intel two_sum.cpp -o two_sum.s</code></pre>
+
+      <p>
+        Essentially, with this command, we are telling the compiler to stop at the assembly and
+        give it to us in x86-64. <code>--target</code> matters because your Mac may be ARM, while
+        LeetCode uses x86-64 Linux. (On a Mac, <code>g++</code> is actually clang in disguise. If
+        you're using real GCC on x86-64 Linux, remove <code>--target</code>.) <code>-Os</code>
+        keeps the code small, and <code>-mno-sse</code> helps avoid constants stored outside the
+        function.
+      </p>
+
+      <figure>
+        <img src="../assets/two-sum-assembly.png" width="1000" height="1700" loading="lazy" alt="Intel-syntax x86-64 assembly for twoSumRaw: two nested linear-probing loops over the hash table, returning 2 when a pair is found">
+        <figcaption>fig 1. the compiler's assembly for twoSumRaw</figcaption>
+      </figure>
+
+      <h2>// turning it into machine code</h2>
+
+      <p>After getting our assembly, we can now ask for the raw bytes like this:</p>
+
+      <pre><code>g++ -c --target=x86_64-linux-gnu two_sum.s -o two_sum.o
+objdump -d -M intel two_sum.o</code></pre>
+
+      <p>Voilà, here is our very human-readable code:</p>
+
+      <figure>
+        <img src="../assets/two-sum-machine-code.png" width="1000" height="1150" loading="lazy" alt="objdump output for twoSumRaw: hex bytes from offset 0x0 to 0x9e on the left, the matching x86-64 instructions on the right">
+        <figcaption>fig 2. raw bytes on the left, instructions on the right</figcaption>
+      </figure>
+
+      <p>
+        The raw bytes are on the left, and the instructions they represent are on the right.
+      </p>
+
+      <h2>// running it</h2>
+
+      <p>
+        Now we want to copy the raw bytes, go back to LeetCode, and paste them into an inline
+        assembly block in place of our function's body. Except LeetCode had other plans:
+      </p>
+
+      <figure>
+        <img src="../assets/two-sum-leetcode-asm-error.png" width="664" height="216" loading="lazy" alt="LeetCode compile error: a type specifier is required for all declarations, at asm( on line 4, expanded from the macro #define asm error">
+        <figcaption>fig 3. leetcode's compiler, expanding asm into error</figcaption>
+      </figure>
+
+      <p>
+        Yes, they ban inline assembly by turning the word <code>asm</code> into an error. Fair
+        enough. So I ran it on Compiler Explorer instead:
+      </p>
+
+      <figure>
+        <a href="../assets/two-sum-godbolt.png" target="_blank" rel="noopener"><img src="../assets/two-sum-godbolt.png" width="2880" height="1346" loading="lazy" alt="Compiler Explorer: the twoSumRaw bytes pasted as .byte directives in an asm block on the left; on the right, x86-64 gcc 16.2 output showing program returned 0 and the answers [0,1], [1,2], [0,1]"></a>
+        <figcaption>fig 4. the raw bytes running on compiler explorer (click to enlarge)</figcaption>
+      </figure>
+
+      <p>And it works!</p>
+
+      <p>
+        Now, next time an interviewer asks you to solve Two Sum, you can flex by solving it in
+        machine code. Just don't expect a call back.
+      </p>
+
+      <p>Thank you for reading,<br>Raphael</p>
+
+    </div>
+
+    <hr class="divider">
+
+    <nav class="post-nav">
+      <a href="/writing.html">← all writing</a>
+      <a href="2026-09-blazingmq.html">previous: contributing to blazingmq →</a>
+    </nav>
+
+
+  </div>
+
+  <script data-goatcounter="https://rmukondiwa.goatcounter.com/count"
+          async src="//gc.zgo.at/count.v5.js"
+          crossorigin="anonymous"
+          integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+  <script>
+    (function() {
+      var saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+    })();
+    function toggleTheme() {
+      var current = document.documentElement.getAttribute('data-theme');
+      var isDark = current === 'dark';
+      var next = isDark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+  </script>
+  <script>
+    document.querySelectorAll('.goatcounter-count').forEach(function (el) {
+      fetch('https://rmukondiwa.goatcounter.com/counter/' + el.dataset.path + '.json?start=2020-01-01')
+        .then(function (r) { return r.json(); })
+        .then(function (d) { el.textContent = d.count; })
+        .catch(function () {});
+    });
+  </script>
+</body>
+</html>

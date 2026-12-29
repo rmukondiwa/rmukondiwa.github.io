@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="style.css?v=28">
+  <link rel="stylesheet" href="style.css?v=31">
   <script>
     (function() {
       var saved = localStorage.getItem('theme');
@@ -32,61 +32,82 @@
 
   <main class="container">
 
-    <section class="section" id="project-writeups">
-      <h2 class="section-header">project writeups</h2>
+    <header class="page-head">
+      <h1 class="page-title">writing</h1>
+      <p class="page-sub">things i built, broke, and figured out along the way.</p>
+    </header>
 
-      <article class="post-row">
+    <!-- css-only filter: works with js disabled -->
+    <input type="radio" name="kind" id="f-all" class="filter-input" checked>
+    <input type="radio" name="kind" id="f-software" class="filter-input">
+    <input type="radio" name="kind" id="f-data" class="filter-input">
+
+    <div class="filters" role="group" aria-label="filter posts">
+      <label for="f-all">all<span>6</span></label>
+      <label for="f-software">software<span>3</span></label>
+      <label for="f-data">data &amp; decisions<span>3</span></label>
+    </div>
+
+    <section class="post-list">
+
+      <article class="post-row" data-kind="software">
+        <time datetime="2026-12-28">2026-12-28</time>
+        <div>
+          <a href="posts/2026-12-28-two-sum-machine-code.html" class="post-row-title">solving two sum in raw machine code</a>
+          <p class="post-row-desc">taking a classic interview problem from c++ down to raw bytes, one step at a time</p>
+          <div class="post-row-tags"><span class="post-kind">software</span> &middot; c++ &middot; assembly &middot; x86-64</div>
+        </div>
+      </article>
+
+      <article class="post-row" data-kind="software">
         <time datetime="2026-09-30">2026-09-30</time>
         <div>
           <a href="posts/2026-09-blazingmq.html" class="post-row-title">contributing to blazingmq: bloomberg's distributed message queue</a>
           <p class="post-row-desc">refactoring the storage engine's 325-line rollover function; picking a target the tests could check mattered more than the change</p>
-          <div class="post-row-tags">c++ &middot; open source &middot; systems</div>
+          <div class="post-row-tags"><span class="post-kind">software</span> &middot; c++ &middot; open source &middot; systems</div>
         </div>
       </article>
 
-      <article class="post-row">
-        <time datetime="2026-05-26">2026-05-26</time>
-        <div>
-          <a href="posts/2026-05-pjrmi.html" class="post-row-title">contributing to pjrmi: d. e. shaw's python-java rpc bridge</a>
-          <p class="post-row-desc">slice indexing was crashing the jvm connection; tracing the call stack first made the fix obvious</p>
-          <div class="post-row-tags">java &middot; python &middot; open source</div>
-        </div>
-      </article>
-
-      <article class="post-row">
-        <time datetime="2025-04">2025-04</time>
-        <div>
-          <a href="posts/2025-04-markov-btc.html" class="post-row-title">modeling bitcoin sentiment as a markov chain</a>
-          <p class="post-row-desc">5-state markov chain over btc sentiment to model 25+ state transition strategies</p>
-          <div class="post-row-tags">python &middot; numpy &middot; pandas &middot; data engineering</div>
-        </div>
-      </article>
-    </section>
-
-    <section class="section" id="personal-experiences">
-      <h2 class="section-header">personal experiences</h2>
-
-      <article class="post-row">
+      <article class="post-row" data-kind="data">
         <time datetime="2026-06-25">2026-06-25</time>
         <div>
           <a href="posts/2026-06-25-candy-jar.html" class="post-row-title">pricing the luck out of a candy jar</a>
           <p class="post-row-desc">a guess-the-candies contest as a bayesian update; the crowd, a signal from someone who knew, and why i mistook precision for accuracy</p>
-          <div class="post-row-tags">markets &middot; statistics &middot; bayesian</div>
+          <div class="post-row-tags"><span class="post-kind">data &amp; decisions</span> &middot; markets &middot; statistics &middot; bayesian</div>
         </div>
       </article>
 
-      <article class="post-row">
+      <article class="post-row" data-kind="software">
+        <time datetime="2026-05-26">2026-05-26</time>
+        <div>
+          <a href="posts/2026-05-pjrmi.html" class="post-row-title">contributing to pjrmi: d. e. shaw's python-java rpc bridge</a>
+          <p class="post-row-desc">slice indexing was crashing the jvm connection; tracing the call stack first made the fix obvious</p>
+          <div class="post-row-tags"><span class="post-kind">software</span> &middot; java &middot; python &middot; open source</div>
+        </div>
+      </article>
+
+      <article class="post-row" data-kind="data">
         <time datetime="2026-04-15">2026-04-15</time>
         <div>
           <a href="posts/2026-04-iron-butterfly.html" class="post-row-title">our thesis was perfect. then iran got bombed.</a>
           <p class="post-row-desc">trading an iron butterfly on s&amp;p 500 futures through a war; peak +$61k, final −$31k, and six rules i'd write before the next trade</p>
-          <div class="post-row-tags">options &middot; futures &middot; s&amp;p 500</div>
+          <div class="post-row-tags"><span class="post-kind">data &amp; decisions</span> &middot; options &middot; futures &middot; s&amp;p 500</div>
         </div>
       </article>
+
+      <article class="post-row" data-kind="data">
+        <time datetime="2025-04">2025-04</time>
+        <div>
+          <a href="posts/2025-04-markov-btc.html" class="post-row-title">modeling bitcoin sentiment as a markov chain</a>
+          <p class="post-row-desc">5-state markov chain over btc sentiment to model 25+ state transition strategies</p>
+          <div class="post-row-tags"><span class="post-kind">data &amp; decisions</span> &middot; python &middot; numpy &middot; pandas &middot; data engineering</div>
+        </div>
+      </article>
+
     </section>
 
     <footer>
-      <span>last updated 2026-12-26 &middot; <span class="goatcounter-count" data-path="TOTAL"></span> total views</span>
+      <span>last updated 2026-12-28 &middot; <span class="goatcounter-count" data-path="TOTAL"></span> total views</span>
     </footer>
 
   </main>
@@ -98,8 +119,7 @@
   <script>
     function toggleTheme() {
       var current = document.documentElement.getAttribute('data-theme');
-      var isDark = current === 'dark' ||
-        (!current && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var isDark = current === 'dark';
       var next = isDark ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       localStorage.setItem('theme', next);

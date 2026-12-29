@@ -615,8 +615,7 @@ FirstDaySpike_i,t   = 1{ z_comp ≥ 3.0 } · 1{ z_comp_t−1 &lt; 3.0 }</code></
     })();
     function toggleTheme() {
       var current = document.documentElement.getAttribute('data-theme');
-      var isDark = current === 'dark' ||
-        (!current && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var isDark = current === 'dark';
       var next = isDark ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       localStorage.setItem('theme', next);
