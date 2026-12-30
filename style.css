@@ -351,6 +351,7 @@ footer a:hover { color: var(--link); }
   align-items: start;
 }
 .feature .job-text + .arrow-link { margin-top: 10px; }
+.feature .arrow-link + .arrow-link { display: block; width: fit-content; margin-top: 4px; }
 
 @media (max-width: 640px) {
   .feature { grid-template-columns: 1fr; gap: 12px; }
